@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrega de la Clase 4 · Edición 5</title>
+  <style>
+    :root { color-scheme: light; --ink:#152b30; --muted:#486166; --paper:#f2f7f6; --line:#d6e4e0; --accent:#006452; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+    main { max-width:1060px; margin:auto; padding:42px 24px 60px; }
+    header { padding:30px 34px; border-radius:16px; background:#0c3835; color:#fff; }
+    h1 { margin:0; font-size:clamp(2rem, 5vw, 3.5rem); line-height:1.08; letter-spacing:-.045em; }
+    header p { margin:12px 0 0; color:#d9f1e9; }
+    header a { color:#d9f1e9; }
+    h2 { line-height:1.2; margin:0 0 14px; font-size:1.38rem; }
+    a { color:var(--accent); text-underline-offset:.18em; }
+    section { margin-top:24px; padding:24px 26px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+    .metric { border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:#fff; }
+    .metric strong { display:block; font-size:1.8rem; line-height:1.15; color:var(--accent); }
+    .scroll { overflow:auto; }
+    table { width:100%; border-collapse:collapse; text-align:left; }
+    th,td { border-bottom:1px solid var(--line); padding:10px 9px; vertical-align:top; }
+    th { color:var(--muted); font-size:.89rem; }
+    tbody tr:last-child td { border-bottom:0; }
+    .subtle { color:var(--muted); }
+    ul { padding-left:1.35rem; }
+    footer { margin-top:20px; color:var(--muted); font-size:.9rem; }
+    @media(max-width:620px) { main { padding:22px 13px; } header,section { padding:19px; } .metrics { grid-template-columns:1fr; } }
+    @media print { body { background:#fff; } main { padding:0; } section { break-inside:avoid; } header { color:#000; background:#fff; padding:0; } header p,header a { color:#333; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Entrega de la Clase 4 · Edición 5</h1>
+    <p>Melina Araceli de Castro · Bunkai · Staging · 5 de diciembre de 2026</p>
+    <p><a href="https://upexgalaxy74.atlassian.net/browse/BK-2717">BK-2717</a> · <strong>QA Approved</strong></p>
+  </header>
+
+  <div class="metrics" aria-label="Resultados de la entrega">
+    <div class="metric"><strong>2</strong> defectos asignados con retest y cierre verificados</div>
+    <div class="metric"><strong>4</strong> casos formales Candidate con ROI firmado</div>
+    <div class="metric"><strong>6</strong> diferimientos de ejecución documentados</div>
+  </div>
+
+  <section aria-labelledby="defectos">
+    <h2 id="defectos">Retesteos y sign-off</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Defecto</th><th scope="col">Verificación en staging</th><th scope="col">Evidencia</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="https://upexgalaxy74.atlassian.net/browse/BK-3032">BK-3032</a> · Cerrada</td>
+          <td>El navegador y la API exportaron 5.000 filas multibyte. Los IDs y el orden coincidieron con la base. Con 5.001, la API respondió 422 sin archivo.</td>
+          <td><a href="https://upexgalaxy74.atlassian.net/browse/BK-3107">Xray BK-3107 · PASSED</a><br><a href="https://upexgalaxy74.atlassian.net/browse/BK-3106">Acta de retest BK-3106</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://upexgalaxy74.atlassian.net/browse/BK-2446">BK-2446</a> · Cerrada</td>
+          <td>El contador lateral de Test Runs se actualizó de 4 a 5 al iniciar una ejecución, sin recargar. Evidencia histórica verificada para esta entrega.</td>
+          <td><a href="https://upexgalaxy74.atlassian.net/browse/BK-2489">Xray BK-2489 · PASSED</a><br><a href="https://upexgalaxy74.atlassian.net/browse/BK-2446">Sign-off en Jira</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="subtle">BK-2777 figura como Rechazado en Jira y queda fuera del conteo de defectos cerrados por retest.</p>
+  </section>
+
+  <section aria-labelledby="roi">
+    <h2 id="roi">Casos formales y veredictos ROI</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Caso de Xray</th><th scope="col">Escenario priorizado</th><th scope="col">ROI</th><th scope="col">Veredicto</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://upexgalaxy74.atlassian.net/browse/BK-2949">BK-2949</a></td><td>Descarga única y completa con reporte paginado</td><td>4,00</td><td>Candidate</td></tr>
+        <tr><td><a href="https://upexgalaxy74.atlassian.net/browse/BK-2957">BK-2957</a></td><td>Rechazo de exportación sin autorización</td><td>5,00</td><td>Candidate</td></tr>
+        <tr><td><a href="https://upexgalaxy74.atlassian.net/browse/BK-2965">BK-2965</a></td><td>Paginación no admitida y reintento exitoso</td><td>4,00</td><td>Candidate</td></tr>
+        <tr><td><a href="https://upexgalaxy74.atlassian.net/browse/BK-2966">BK-2966</a></td><td>CSV completo con 5.000 filas multibyte</td><td>1,60</td><td>Candidate</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Ocho casos ejecutados quedaron con ROI Deferred y ninguno se seleccionó para regresión Manual. Otros seis quedaron diferidos en ejecución y siguen sin puntuación ROI hasta validar sus variantes.</p>
+    <p><a href="https://upexgalaxy74.atlassian.net/browse/BK-2717?focusedCommentId=14423">Ver aprobación y lista de casos diferidos</a>.</p>
+    <p>La incorporación al <a href="https://upexgalaxy74.atlassian.net/browse/BK-831">plan de regresión BK-831</a> queda pendiente del permiso de edición de su responsable. Los cuatro veredictos ya están registrados en Jira.</p>
+  </section>
+
+  <section aria-labelledby="entrega">
+    <h2 id="entrega">Resumen para entregar</h2>
+    <p><strong>Qué entrego.</strong> Dashboard, defectos retesteados con sign-off y casos formales en Xray con veredicto ROI.</p>
+    <p><strong>Dónde está.</strong> Este archivo reúne los enlaces a Jira y Xray. La <a href="https://upexgalaxy74.atlassian.net/browse/BK-2969">ejecución de aceptación BK-2969</a> conserva el resultado inicial y el <a href="https://upexgalaxy74.atlassian.net/browse/BK-3107">retest BK-3107</a> confirma el arreglo. El <a href="https://upexgalaxy74.atlassian.net/browse/BK-2967">Test Set BK-2967</a> y el <a href="https://upexgalaxy74.atlassian.net/browse/BK-2968">plan de aceptación BK-2968</a> están cerrados.</p>
+    <p><strong>Nota.</strong> Los enlaces de Jira y Xray requieren acceso al proyecto BK.</p>
+  </section>
+  <footer>Estado verificado al 5 de diciembre de 2026. El registro original de fallos permanece disponible para comparar antes y después del arreglo.</footer>
+</main>
+</body>
+</html>
