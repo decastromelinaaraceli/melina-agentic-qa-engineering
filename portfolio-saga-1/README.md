@@ -7,6 +7,7 @@ This portfolio covers manual sprint testing in staging. The evidence combines br
 ## Begin here
 
 - [Class 4 dashboard](evidence/qa-dashboard.html) with retests, sign-off and automation candidates.
+- [KATA automation for BK-2949](automation/BK-2949/README.md) with source code and the staging result.
 - [Review checklist](#review-checklist) for direct links to Jira and Xray.
 
 ## Stories and outcomes

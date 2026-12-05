@@ -1,0 +1,13 @@
+{
+  "environment": "staging",
+  "timestampUtc": "2026-12-05T19:27:25.2090000+00:00",
+  "playwrightSpec": "BK-2949: should export all matching runs from the first report page",
+  "specStatus": "PASSED",
+  "atc": {
+    "testId": "BK-2949",
+    "className": "ProjectRunsPage",
+    "methodName": "exportAllMatchingRuns",
+    "status": "PASS",
+    "durationMs": 1143
+  }
+}
