@@ -8,7 +8,7 @@ const runRowPrefix = 'report-row-';
 
 export class ProjectRunsPage extends UiBase {
   private get report() {
-    return this.page.getByTestId('project-runs-report-view');
+    return this.page.getByRole('main').getByTestId('project-runs-report-view');
   }
 
   private get rows() {

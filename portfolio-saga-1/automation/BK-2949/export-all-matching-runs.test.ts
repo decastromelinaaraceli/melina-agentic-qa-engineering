@@ -30,7 +30,7 @@ function parseCsv(source: string): string[][] {
   return records;
 }
 
-test('BK-2949 exports all matching runs from the first report page', async ({ ui }) => {
+test('BK-2949: should export all matching runs from the first report page', async ({ ui }) => {
   const workspace = 'QA BK-2717';
   const project = 'bk-2717-csv-export-fixture';
   const expectedPageTotals = [50, 100, 120] as const;
