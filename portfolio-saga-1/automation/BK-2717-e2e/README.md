@@ -5,7 +5,7 @@ Two Playwright E2E cases passed in Bunkai staging on December 13, 2026.
 | KATA case | Browser behavior | Worker index | Result |
 | --- | --- | ---: | --- |
 | [BK-2949](source/tests/e2e/project-runs/export-all-matching-runs.test.ts) | The first report page exports all 120 matching runs in order | 2 | PASS |
-| [BK-2966](source/tests/e2e/project-runs/exportMultibyteRuns.test.ts) | A single CSV contains all 5,000 multibyte runs and exceeds 4.5 MB | 3 | PASS |
+| [BK-2966](source/tests/e2e/project-runs/export-multibyte-runs.test.ts) | A single CSV contains all 5,000 multibyte runs and exceeds 4.5 MB | 3 | PASS |
 
 The scenarios started at the same timestamp and overlapped for 9.139 seconds. Both passed on their first attempt. BK-2966 verified 5,320,089 bytes, 5,000 logical rows, a UTF-8 BOM, the exact header, intact multibyte text, unique Run IDs and the database snapshot order.
 
