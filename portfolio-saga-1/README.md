@@ -6,6 +6,8 @@ This portfolio covers manual sprint testing in staging. The evidence combines br
 
 ## Begin here
 
+- [Parallel E2E suite](automation/BK-2717-e2e/README.md) with Page Object, fixtures and evidence for BK-2949 and BK-2966.
+
 - [Class 4 dashboard](evidence/qa-dashboard.html) with retests, sign-off and automation candidates.
 - [Review checklist](#review-checklist) for direct links to Jira and Xray.
 

@@ -1,0 +1,31 @@
+{
+  "environment": "staging",
+  "command": "bun run test:e2e tests/e2e/project-runs --workers=2",
+  "overlapMs": 9139,
+  "scenarios": [
+    {
+      "testKey": "BK-2949",
+      "title": "BK-2949: should export all matching runs from the first report page",
+      "workerIndex": 2,
+      "startedAtUtc": "2026-12-13T14:49:18.6250000+00:00",
+      "durationMs": 11148,
+      "retry": 0,
+      "playwrightStatus": "passed",
+      "kataStatus": "PASS"
+    },
+    {
+      "testKey": "BK-2966",
+      "title": "BK-2966: should stream a complete CSV for 5,000 valid multibyte runs",
+      "workerIndex": 3,
+      "startedAtUtc": "2026-12-13T14:49:18.6250000+00:00",
+      "durationMs": 9139,
+      "retry": 0,
+      "playwrightStatus": "passed",
+      "kataStatus": "PASS"
+    }
+  ],
+  "bk2966Csv": {
+    "logicalRows": 5000,
+    "bytes": 5320089
+  }
+}
