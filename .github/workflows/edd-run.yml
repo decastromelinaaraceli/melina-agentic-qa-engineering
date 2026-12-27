@@ -150,7 +150,7 @@ jobs:
     name: edd/run (staging)
     needs: Run
     if: ${{ needs.Run.outputs.run == 'true' && needs.Run.outputs.staging == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment: edd-staging
     permissions:

@@ -109,7 +109,7 @@ jobs:
   # ============================================
   IntegrationTests:
     name: Integration Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment:
       name: ${{ github.event.inputs.environment || 'staging' }}
@@ -195,7 +195,7 @@ jobs:
   E2ETests:
     name: E2E Tests
     needs: IntegrationTests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     environment:
       name: ${{ github.event.inputs.environment || 'staging' }}
