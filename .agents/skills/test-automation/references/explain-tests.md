@@ -3,7 +3,7 @@
 Explain what automated tests do, as one self-contained HTML page: which ATCs run, what every assertion checks (with its `file:line`), how data flows, and what a reviewer should look at. The AI reads the code and writes the facts as JSON; a synced renderer turns that JSON into the page, so the page looks the same on every run and every harness.
 
 **Input:** $ARGUMENTS
-(Scope: a file path, an ATC id, a ticket key or a module name. Examples: `tests/integration/auth/user-session.test.ts`, `PROJ-101`, `UPEX-100`, `auth`.)
+(Scope: a file path, an ATC id, a ticket key or a module name. Examples: `tests/integration/auth/userSession.test.ts`, `PROJ-101`, `UPEX-100`, `auth`.)
 
 **Read-only.** This mode is sealed: it edits no tests, product code or `kata-manifest.json`, calls no Jira or TMS, and keeps no session state. Its only writes are the two report files of Step 4, so it never needs approval from anyone and runs the same with a person, a supervised worker or a routine.
 
@@ -61,7 +61,7 @@ The renderer (`scripts/tests-explain-render.ts`) is the authority: its types and
   "schemaVersion": 1,
   "lang": "es",
   "scope": { "slug": "auth", "title": "Sesión de usuario por API", "input": "tests/integration/auth/" },
-  "sourceFiles": ["tests/integration/auth/user-session.test.ts", "tests/components/api/AuthApi.ts"],
+  "sourceFiles": ["tests/integration/auth/userSession.test.ts", "tests/components/api/AuthApi.ts"],
   "setup": [
     {
       "id": "api-setup",
@@ -77,7 +77,7 @@ The renderer (`scripts/tests-explain-render.ts`) is the authority: its types and
     {
       "id": "re-auth",
       "name": "UPEX-100: should be able to re-authenticate",
-      "file": "tests/integration/auth/user-session.test.ts",
+      "file": "tests/integration/auth/userSession.test.ts",
       "line": 50,
       "fixture": "api",
       "value": "Un usuario cuya sesión se borró puede volver a entrar.",
@@ -94,7 +94,7 @@ The renderer (`scripts/tests-explain-render.ts`) is the authority: its types and
         }
       ],
       "assertions": [
-        { "polarity": "positive", "text": "Llega un token nuevo", "file": "tests/integration/auth/user-session.test.ts", "line": 64 }
+        { "polarity": "positive", "text": "Llega un token nuevo", "file": "tests/integration/auth/userSession.test.ts", "line": 64 }
       ],
       "data": {
         "columns": ["email", "password"],
