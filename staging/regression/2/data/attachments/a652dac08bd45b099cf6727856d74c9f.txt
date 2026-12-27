@@ -1,0 +1,15 @@
+
+============================================================
+KATA Architecture - Global Teardown
+============================================================
+
+ATC Coverage:
+   1 unique ATC tracked (2 total executions)
+   ✅ Passed: 1 | ❌ Failed: 0 | ⏭️ Skipped: 0
+
+[SYNC] TMS sync is ON — results are synced by the `bun run test:sync` step that runs after this process exits.
+
+============================================================
+[OK] Global teardown complete
+============================================================
+
