@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-20T18:40:50.105Z",
+  "components": {
+    "api": [
+      {
+        "name": "AuthApi",
+        "file": "AuthApi.ts",
+        "relativePath": "tests/components/api/AuthApi.ts",
+        "atcs": []
+      },
+      {
+        "name": "ProjectRunsApi",
+        "file": "ProjectRunsApi.ts",
+        "relativePath": "tests/components/api/ProjectRunsApi.ts",
+        "atcs": [
+          {
+            "id": "BK-2965",
+            "method": "rejectPagedExport",
+            "line": 52
+          }
+        ]
+      }
+    ],
+    "ui": [
+      {
+        "name": "LoginPage",
+        "file": "LoginPage.ts",
+        "relativePath": "tests/components/ui/LoginPage.ts",
+        "atcs": []
+      },
+      {
+        "name": "ProjectRunsPage",
+        "file": "ProjectRunsPage.ts",
+        "relativePath": "tests/components/ui/ProjectRunsPage.ts",
+        "atcs": [
+          {
+            "id": "BK-2949",
+            "method": "exportAllMatchingRuns",
+            "line": 72
+          },
+          {
+            "id": "BK-2966",
+            "method": "exportMultibyteRuns",
+            "line": 77
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [],
+  "summary": {
+    "totalComponents": 4,
+    "totalATCs": 3,
+    "apiComponents": 2,
+    "uiComponents": 2,
+    "stepsModules": 0
+  }
+}
