@@ -38,7 +38,7 @@
  * matcher): it prints nothing but, at most once per prompt, a `ROUTE-PENDING:`
  * line when a routed section is still unread (see `pendingRouteReminder`).
  * Claude Code and Codex also run it on `SessionStart` with the `startup`
-* matcher: it prints at most one `UPDATE:` line when the project is behind
+ * matcher: it prints at most one `UPDATE:` line when the project is behind
  * the boilerplate (`update-notice.mjs`, cached, silent offline).
  * Any other event prints nothing.
  *

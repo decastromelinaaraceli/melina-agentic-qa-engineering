@@ -13,14 +13,14 @@ project:
   webapp_domain: upexbunkai.vercel.app # Domain of the web application under test (e.g. myproject.com)
 
 backend:
-  backend_repo: '../upex-bunkai-tms'
-  backend_stack: 'Next.js Route Handlers and Supabase'
-  backend_entry: 'app/api/v1'
+  backend_repo: ../upex-bunkai-tms
+  backend_stack: Next.js Route Handlers and Supabase
+  backend_entry: app/api/v1
 
 frontend:
-  frontend_repo: '../upex-bunkai-tms'
+  frontend_repo: ../upex-bunkai-tms
   frontend_stack: 'Next.js App Router, React and Tailwind CSS'
-  frontend_entry: 'app'
+  frontend_entry: app
 
 database:
   db_type: PostgreSQL
@@ -355,28 +355,27 @@ evidence:
       min_depth: standard
       cmd: bun test --parallel --pass-with-no-tests ./scripts ./cli --reporter=junit --reporter-outfile={out}/junit.xml
       paths:
-        [
-          '.github/workflows/**',
-          '.husky/**',
-          'scripts/edd.ts',
-          'scripts/lib/edd/**',
-          'scripts/git-policy.ts',
-          '.agents/edd/**',
-          'CODEOWNERS',
-          '.agents/skills/*/evidence.yaml',
-          '**/eslint.config*',
-          'kata-eslint-plugin.js',
-          '**/tsconfig*.json',
-          '**/.prettierrc*',
-          '**/prettier.config.*',
-          '**/.prettierignore',
-          '**/.editorconfig',
-          '**/bunfig.toml',
-          '**/.oxlintrc*.json',
-          '.agents/project.yaml',
-          '**/package.json',
-          '**/package.yaml',
-        ]
+        - '.github/workflows/**'
+        - '.husky/**'
+        - scripts/edd.ts
+        - 'scripts/lib/edd/**'
+        - scripts/git-policy.ts
+        - '.agents/edd/**'
+        - CODEOWNERS
+        - '.agents/skills/*/evidence.yaml'
+        - '**/eslint.config*'
+        - kata-eslint-plugin.js
+        - '**/tsconfig*.json'
+        - '**/.prettierrc*'
+        - '**/prettier.config.*'
+        - '**/.prettierignore'
+        - '**/.editorconfig'
+        - '**/bunfig.toml'
+        - '**/.oxlintrc*.json'
+        - .agents/project.yaml
+        - '**/package.json'
+        - '**/package.yaml'
+
     - id: changed-specs
       kind: test-run
       tool: playwright
@@ -384,7 +383,7 @@ evidence:
       ci_env: staging
       min_depth: standard
       cmd: TEST_ENV={env} PLAYWRIGHT_JUNIT_OUTPUT_NAME={out}/junit.xml bun run test --reporter=junit {changed}
-      paths: ['tests/**', 'api/**', 'playwright.config.ts']
+      paths: ['tests/**', 'api/**', playwright.config.ts]
     - id: evidence-page-screens
       kind: screenshots
       tool: playwright-cli
@@ -394,33 +393,31 @@ evidence:
   depth:
     default: none
     rules:
-      - {
-          paths:
-            [
-              '.github/workflows/**',
-              '.husky/**',
-              'scripts/edd.ts',
-              'scripts/lib/edd/**',
-              'scripts/git-policy.ts',
-              '.agents/edd/**',
-              'CODEOWNERS',
-              '.agents/skills/*/evidence.yaml',
-              '**/eslint.config*',
-              'kata-eslint-plugin.js',
-              '**/tsconfig*.json',
-              '**/.prettierrc*',
-              '**/prettier.config.*',
-              '**/.prettierignore',
-              '**/.editorconfig',
-              '**/bunfig.toml',
-              '**/.oxlintrc*.json',
-            ],
-          depth: standard,
-        }
+      - paths:
+          - '.github/workflows/**'
+          - '.husky/**'
+          - scripts/edd.ts
+          - 'scripts/lib/edd/**'
+          - scripts/git-policy.ts
+          - '.agents/edd/**'
+          - CODEOWNERS
+          - '.agents/skills/*/evidence.yaml'
+          - '**/eslint.config*'
+          - kata-eslint-plugin.js
+          - '**/tsconfig*.json'
+          - '**/.prettierrc*'
+          - '**/prettier.config.*'
+          - '**/.prettierignore'
+          - '**/.editorconfig'
+          - '**/bunfig.toml'
+          - '**/.oxlintrc*.json'
+
+        depth: standard
+
       - { paths: ['**/*.md', 'docs/**', '.agents/instructions/**'], depth: none }
       - { paths: ['.agents/skills/**'], depth: none }
       - { paths: ['cli/sprint-board/app/**', 'cli/evidence-page/**'], depth: light }
-      - { paths: ['tests/components/**', 'tests/fixtures/**', 'playwright.config.ts'], depth: deep }
+      - { paths: ['tests/components/**', 'tests/fixtures/**', playwright.config.ts], depth: deep }
       - { paths: ['tests/**/e2e/**', 'tests/**/integration/**'], depth: standard }
       - { paths: ['tests/utils/**/*.test.ts'], depth: none }
       - { paths: ['tests/**', 'api/**'], depth: standard }
@@ -428,14 +425,14 @@ evidence:
     paths:
       - '.github/workflows/**'
       - '.husky/**'
-      - 'scripts/edd.ts'
+      - scripts/edd.ts
       - 'scripts/lib/edd/**'
-      - 'scripts/git-policy.ts'
+      - scripts/git-policy.ts
       - '.agents/edd/**'
-      - 'CODEOWNERS'
+      - CODEOWNERS
       - '.agents/skills/*/evidence.yaml'
       - '**/eslint.config*'
-      - 'kata-eslint-plugin.js'
+      - kata-eslint-plugin.js
       - '**/tsconfig*.json'
       - '**/.prettierrc*'
       - '**/prettier.config.*'
@@ -444,13 +441,12 @@ evidence:
       - '**/bunfig.toml'
       - '**/.oxlintrc*.json'
     keys:
-      [
-        evidence,
-        git_strategy.strategy,
-        git_strategy.branches,
-        git_strategy.protected,
-        git_strategy.policy,
-      ]
+      - evidence
+      - git_strategy.strategy
+      - git_strategy.branches
+      - git_strategy.protected
+      - git_strategy.policy
+
   review:
     bot: null
     max_rounds: 2

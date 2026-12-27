@@ -59,12 +59,98 @@ const SECRET_COMMAND = /^(?:(?:bunx\s+)?varlock\s+(?:printenv|reveal)\b|printenv
  * are absent on purpose: sourcing a file in the same call is using it by name.
  */
 const READERS = new Set([
-  'cat', 'tac', 'nl', 'less', 'more', 'most', 'head', 'tail', 'bat', 'batcat', 'view', 'vi', 'vim', 'nvim', 'nano', 'emacs', 'ed', 'ex',
-  'grep', 'egrep', 'fgrep', 'rg', 'ag', 'ack', 'git-grep', 'sed', 'awk', 'gawk', 'mawk', 'nawk', 'perl', 'cut', 'sort', 'uniq', 'paste',
-  'join', 'column', 'fold', 'fmt', 'pr', 'rev', 'expand', 'unexpand', 'strings', 'diff', 'sdiff', 'diff3', 'cmp', 'comm',
-  'jq', 'yq', 'dotenv-linter', 'base64', 'base32', 'basenc', 'xxd', 'od', 'hexdump', 'hd', 'uuencode', 'openssl', 'gpg', 'iconv',
-  'cp', 'scp', 'rsync', 'install', 'dd', 'tar', 'zip', 'gzip', 'bzip2', 'xz', 'zstd', '7z', 'zcat', 'curl', 'wget', 'nc', 'ncat',
-  'pbcopy', 'xclip', 'xsel', 'clip', 'clip.exe', 'type', 'get-content', 'gc', 'select-string', 'code', 'open', 'xdg-open',
+  'cat',
+  'tac',
+  'nl',
+  'less',
+  'more',
+  'most',
+  'head',
+  'tail',
+  'bat',
+  'batcat',
+  'view',
+  'vi',
+  'vim',
+  'nvim',
+  'nano',
+  'emacs',
+  'ed',
+  'ex',
+  'grep',
+  'egrep',
+  'fgrep',
+  'rg',
+  'ag',
+  'ack',
+  'git-grep',
+  'sed',
+  'awk',
+  'gawk',
+  'mawk',
+  'nawk',
+  'perl',
+  'cut',
+  'sort',
+  'uniq',
+  'paste',
+  'join',
+  'column',
+  'fold',
+  'fmt',
+  'pr',
+  'rev',
+  'expand',
+  'unexpand',
+  'strings',
+  'diff',
+  'sdiff',
+  'diff3',
+  'cmp',
+  'comm',
+  'jq',
+  'yq',
+  'dotenv-linter',
+  'base64',
+  'base32',
+  'basenc',
+  'xxd',
+  'od',
+  'hexdump',
+  'hd',
+  'uuencode',
+  'openssl',
+  'gpg',
+  'iconv',
+  'cp',
+  'scp',
+  'rsync',
+  'install',
+  'dd',
+  'tar',
+  'zip',
+  'gzip',
+  'bzip2',
+  'xz',
+  'zstd',
+  '7z',
+  'zcat',
+  'curl',
+  'wget',
+  'nc',
+  'ncat',
+  'pbcopy',
+  'xclip',
+  'xsel',
+  'clip',
+  'clip.exe',
+  'type',
+  'get-content',
+  'gc',
+  'select-string',
+  'code',
+  'open',
+  'xdg-open',
 ]);
 
 /** Copy-like readers: the last operand is the destination, so only the ones before it are read. */
@@ -80,11 +166,11 @@ function grepFilesReadSecret(args) {
   for (let i = 0; i < args.length; i++) {
     const word = args[i];
     if (/^-(?:f|-file)$/.test(word)) { patternGiven = true; if (namesSecret(args[i + 1] ?? '')) { return true; } i++; continue; }
-    if (/^--file=/.test(word)) { patternGiven = true; if (namesSecret(word)) { return true; } continue; }
+    if (word.startsWith('--file=')) { patternGiven = true; if (namesSecret(word)) { return true; } continue; }
     if (/^-(?:e|-regexp)$/.test(word)) { patternGiven = true; i++; continue; }
-    if (/^--regexp=/.test(word)) { patternGiven = true; continue; }
+    if (word.startsWith('--regexp=')) { patternGiven = true; continue; }
     if (word === '--') { operands.push(...args.slice(i + 1)); break; }
-    if (/^-/.test(word)) { continue; }
+    if (word.startsWith('-')) { continue; }
     operands.push(word);
   }
   return (patternGiven ? operands : operands.slice(1)).some(namesSecret);
@@ -182,7 +268,12 @@ export function lexShell(line) {
       if (word !== null && /^\d+$/.test(word)) { word = null; }
       endWord();
       let op = ch;
-      while (text[i + 1] === ch || (ch === '>' && text[i + 1] === '&') || (ch === '>' && text[i + 1] === '|')) { op += text[++i]; }
+      if (ch === '<') {
+        while (text[i + 1] === '<') { op += text[++i]; }
+      }
+      else {
+        for (let nextChar = text[i + 1]; nextChar === '>' || nextChar === '&' || nextChar === '|'; nextChar = text[i + 1]) { op += text[++i]; }
+      }
       if (op.startsWith('>&')) { while (/[\d-]/.test(text[i + 1] ?? '')) { i++; } continue; }
       words.push(op);
       continue;
@@ -229,7 +320,9 @@ function globReachesSecret(path) {
   return ['.env', '.env.local', '.env.production', '.env.development.local'].some(candidate => pattern.test(candidate));
 }
 
-const namesSecret = word => operandPaths(word).some(path => isSecretPath(path) || globReachesSecret(path));
+function namesSecret(word) {
+  return operandPaths(word).some(path => isSecretPath(path) || globReachesSecret(path));
+}
 
 /** The words of one simple command after `NAME=value` prefixes and wrappers (`sudo`, `xargs`, `env -i`...). */
 function unwrap(words) {
@@ -239,7 +332,7 @@ function unwrap(words) {
     const head = (rest[0] ?? '').split('/').at(-1)?.toLowerCase() ?? '';
     if (!WRAPPERS.has(head) || rest.length < 2) { return rest; }
     rest = rest.slice(1);
-    while (rest.length > 1 && /^-/.test(rest[0])) { rest = rest.slice(1); }
+    while (rest.length > 1 && rest[0].startsWith('-')) { rest = rest.slice(1); }
     if (head === 'timeout' && /^\d/.test(rest[0] ?? '')) { rest = rest.slice(1); }
   }
 }
@@ -251,7 +344,7 @@ function simpleCommandReadsSecret(words, depth) {
   for (let i = 0; i < words.length; i++) {
     const word = words[i];
     if (word === '<' || word === '<>') { if (words[i + 1] !== undefined) { inputs.push(words[++i]); } continue; }
-    if (word === '<<' || word === '<<<' || /^>/.test(word)) { i++; continue; }
+    if (word === '<<' || word === '<<<' || word.startsWith('>')) { i++; continue; }
     operands.push(word);
   }
   if (inputs.some(namesSecret)) { return true; }
@@ -274,7 +367,7 @@ function simpleCommandReadsSecret(words, depth) {
   }
   if (!READERS.has(name)) { return false; }
   if (MATCHERS.has(name)) { return grepFilesReadSecret(command.slice(1)); }
-  const args = command.slice(1).filter(word => !/^-/.test(word) || word.includes('='));
+  const args = command.slice(1).filter(word => !word.startsWith('-') || word.includes('='));
   const read = COPIERS.has(name) ? args.slice(0, -1) : args;
   return read.some(namesSecret);
 }
