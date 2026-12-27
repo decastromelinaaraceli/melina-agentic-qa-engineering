@@ -1,0 +1,2 @@
+# Authorized SSH signers for EDD evidence commits.
+# Add a public signing key before using signed EDD attestations in this repository.
